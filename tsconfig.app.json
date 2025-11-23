@@ -8,7 +8,8 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+       "@modules/*": ["./src/modules/*"]
     },
     "types": ["unplugin-vue-router/client"]
   }
