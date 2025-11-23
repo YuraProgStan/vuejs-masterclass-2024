@@ -18,12 +18,12 @@ import { RouterLink } from 'vue-router'
 // })
 
 const tasks = ref<TTaskEntity[] | null>(null)
-;(async () => {
+const getTasks = async () => {
   const data = await taskService.getAll()
   tasks.value = data
   console.log('projects :', tasks)
-})()
-
+}
+await getTasks()
 const columns: ColumnDef<TTaskEntity>[] = [
   {
     accessorKey: 'name',
