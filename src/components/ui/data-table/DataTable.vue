@@ -50,7 +50,11 @@ const table = useVueTable({
           >
             <TableCell v-for="cell in row.getVisibleCells()" :key="cell.id" class="p-0">
               <div class="p-4">
-              <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
+                <slot :name="`cell-${cell.column.id}`" :cell="cell">
+                  {{ cell.getValue() }}
+                </slot>
+                <!-- {{ cell.getValue() }} -->
+                <!-- <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" /> -->
               </div>
             </TableCell>
           </TableRow>
