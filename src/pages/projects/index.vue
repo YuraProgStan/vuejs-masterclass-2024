@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import { h, onMounted, ref } from 'vue'
 import { projectService } from '@/modules'
 import type { TProjectEntity } from '@/modules/project/types/project-entity.type'
 import type { ColumnDef } from '@tanstack/vue-table'
-import DataTable from '@/components/ui/data-table/DataTable.vue'
 import { RouterLink } from 'vue-router'
 // const projects = ref<TProjectEntity[]>([])
 // const loading = ref(true) //ref create reactive variable in vue, it keep track with vue, when changed, it causes the component to be re-rendered

@@ -1,10 +1,7 @@
 <script setup lang="ts">
-import { h, onMounted, ref } from 'vue'
 import { taskService } from '@/modules'
 import type { TTaskEntity } from '@/modules/task/types/task-entity.type'
-import { Button } from '@/components/ui/button'
 import type { ColumnDef } from '@tanstack/vue-table'
-import DataTable from '@/components/ui/data-table/DataTable.vue'
 import { RouterLink } from 'vue-router'
 // const projects = ref<TProjectEntity[]>([])
 // const loading = ref(true) //ref create reactive variable in vue, it keep track with vue, when changed, it causes the component to be re-rendered
@@ -26,13 +23,6 @@ const tasks = ref<TTaskEntity[] | null>(null)
   tasks.value = data
   console.log('projects :', tasks)
 })()
-
-interface Payment {
-  id: string
-  amount: number
-  status: 'pending' | 'processing' | 'success' | 'failed'
-  email: string
-}
 
 const columns: ColumnDef<TTaskEntity>[] = [
   {
