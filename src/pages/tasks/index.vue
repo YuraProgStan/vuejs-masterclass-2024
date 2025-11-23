@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { taskService } from '@/modules'
 import type { TTaskEntity } from '@/modules/task/types/task-entity.type'
+import { Button } from '@/components/ui/button'
 // const projects = ref<TProjectEntity[]>([])
 // const loading = ref(true) //ref create reactive variable in vue, it keep track with vue, when changed, it causes the component to be re-rendered
 
@@ -33,5 +34,8 @@ const tasks = ref<TTaskEntity[] | null>(null)
         {{ task.name }}
       </li>
     </ul>
+    <div>
+      <Button>Click me</Button>
+    </div>
   </div>
 </template>
