@@ -10,8 +10,14 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [
     VueRouter(),
-    vue(),
-    tailwindcss()
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: (element) => element.startsWith('iconify-icon'),
+        },
+      },
+    }),
+    tailwindcss(),
     // vueDevTools()
   ],
   resolve: {
