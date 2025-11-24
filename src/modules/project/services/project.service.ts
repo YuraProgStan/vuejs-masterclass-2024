@@ -17,6 +17,12 @@ class ProjectService {
     console.log('GET /projects =>', res.data)
     return res.data
   }
+
+   async getById(id: string): Promise<TProjectEntity> {
+    const res = await this.api.get<TProjectEntity>( `${EApiMainRoutePath.PROJECTS}/${id}`)
+    console.log('GET /projects =>', res.data)
+    return res.data
+  }
 }
 
 export const projectService = new ProjectService()

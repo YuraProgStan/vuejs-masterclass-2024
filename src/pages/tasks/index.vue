@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { taskService } from '@/modules'
 import type { TTaskEntity } from '@/modules/task/types/task-entity.type'
-import type { ColumnDef } from '@tanstack/vue-table'
-import { RouterLink } from 'vue-router'
+import { columns } from '@/utilis/tableColumns/tasksColumns'
+usePageStore().pageData.title = 'My Tasks'
 // const projects = ref<TProjectEntity[]>([])
 // const loading = ref(true) //ref create reactive variable in vue, it keep track with vue, when changed, it causes the component to be re-rendered
 
@@ -24,51 +24,7 @@ const getTasks = async () => {
   console.log('projects :', tasks)
 }
 await getTasks()
-const columns: ColumnDef<TTaskEntity>[] = [
-  {
-    accessorKey: 'name',
-    header: () => h('div', { class: 'text-left' }, 'Name'),
-    cell: ({ row }) => {
-      return h(
-        RouterLink,
-        { to: `/tasks/${row.original.id}`, class: 'text-left font-medium' },
-        row.getValue('name'),
-      )
-    },
-  },
-  {
-    accessorKey: 'status',
-    header: () => h('div', { class: 'text-left' }, 'Status'),
-    cell: ({ row }) => {
-      return h('div', { class: 'text-left font-medium' }, row.getValue('status'))
-    },
-  },
-  {
-    accessorKey: 'dueDate',
-    header: () => h('div', { class: 'text-left' }, 'Due Date'),
-    cell: ({ row }) => {
-      return h('div', { class: 'text-left font-medium' }, row.getValue('dueDate'))
-    },
-  },
-  {
-    accessorKey: 'projectId',
-    header: () => h('div', { class: 'text-left' }, 'Project'),
-    cell: ({ row }) => {
-      return h('div', { class: 'text-left font-medium' }, row.getValue('projectId'))
-    },
-  },
-  {
-    accessorKey: 'collaborators',
-    header: () => h('div', { class: 'text-left' }, 'Collaborators'),
-    cell: ({ row }) => {
-      return h(
-        'div',
-        { class: 'text-left font-medium' },
-        JSON.stringify(row.getValue('collaborators')),
-      )
-    },
-  },
-]
+
 </script>
 
 <template>
