@@ -16,6 +16,11 @@ class TaskService {
     const res = await this.api.get<TTaskEntity[]>(EApiMainRoutePath.TASKS)
     return res.data
   }
+
+   async getById(id: string): Promise<TTaskEntity> {
+      const res = await this.api.get<TTaskEntity>( `${EApiMainRoutePath.TASKS}/${id}`)
+      return res.data
+    }
 }
 
 export const taskService = new TaskService()

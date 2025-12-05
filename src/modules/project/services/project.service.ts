@@ -14,13 +14,11 @@ class ProjectService {
 
   async getAll(): Promise<TProjectEntity[]> {
     const res = await this.api.get<TProjectEntity[]>(EApiMainRoutePath.PROJECTS)
-    console.log('GET /projects =>', res.data)
     return res.data
   }
 
-   async getById(id: string): Promise<TProjectEntity> {
-    const res = await this.api.get<TProjectEntity>( `${EApiMainRoutePath.PROJECTS}/${id}`)
-    console.log('GET /projects =>', res.data)
+   async getById(slug: string): Promise<TProjectEntity> {
+    const res = await this.api.get<TProjectEntity>( `${EApiMainRoutePath.PROJECTS}/${slug}`)
     return res.data
   }
 }
