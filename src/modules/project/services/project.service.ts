@@ -1,24 +1,25 @@
-import axios from 'axios'
-import type { AxiosInstance } from 'axios'
 import { EApiMainRoutePath } from '@/constants'
 import type { TProjectEntity } from '../types/project-entity.type'
+import { ApiMainBaseService } from '@/services'
 
-class ProjectService {
-  private api: AxiosInstance
-
+class ProjectService extends ApiMainBaseService {
   constructor() {
-    this.api = axios.create({
-      baseURL: import.meta.env.VITE_API_MAIN_BASE_URL,
-    })
+    super()
   }
+
 
   async getAll(): Promise<TProjectEntity[]> {
     const res = await this.api.get<TProjectEntity[]>(EApiMainRoutePath.PROJECTS)
     return res.data
   }
 
-   async getById(slug: string): Promise<TProjectEntity> {
-    const res = await this.api.get<TProjectEntity>( `${EApiMainRoutePath.PROJECTS}/${slug}`)
+  async getBySlug(slug: string): Promise<TProjectEntity> {
+    const res = await this.api.get<TProjectEntity>(`${EApiMainRoutePath.PROJECTS}/${slug}`)
+    return res.data
+  }
+
+  async update(value: Omit<TProjectEntity, 'tasks' | 'id'>, id: string): Promise<boolean> {
+    const res = await this.api.put<boolean>(`${EApiMainRoutePath.PROJECTS}/${id}`, value)
     return res.data
   }
 }

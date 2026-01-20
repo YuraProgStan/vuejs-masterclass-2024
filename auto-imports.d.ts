@@ -59,17 +59,27 @@ declare global {
   const toValue: typeof import('vue').toValue
   const triggerRef: typeof import('vue').triggerRef
   const unref: typeof import('vue').unref
+  const use: typeof import('./src/composables/menu').use
   const useAttrs: typeof import('vue').useAttrs
+  const useAuthStore: typeof import('./src/stores/auth').useAuthStore
+  const useCollabs: typeof import('./src/composables/collabs').useCollabs
   const useCssModule: typeof import('vue').useCssModule
   const useCssVars: typeof import('vue').useCssVars
   const useErrorStore: typeof import('./src/stores/error').useErrorStore
+  const useFormErrors: typeof import('./src/composables/formErrors').useFormErrors
   const useId: typeof import('vue').useId
   const useLink: typeof import('vue-router').useLink
+  const useMe: typeof import('./src/composables/menu').useMe
+  const useMenu: typeof import('./src/composables/menu').useMenu
   const useModel: typeof import('vue').useModel
   const usePageStore: typeof import('./src/stores/page').usePageStore
+  const useProjectStore: typeof import('./src/stores/loaders/projects').useProjectStore
+  const useProjectsStore: typeof import('./src/stores/loaders/projects').useProjectsStore
   const useRoute: typeof import('vue-router').useRoute
   const useRouter: typeof import('vue-router').useRouter
   const useSlots: typeof import('vue').useSlots
+  const useStore: typeof import('./src/stores/loaders/tasks').useStore
+  const useTaskStore: typeof import('./src/stores/loaders/tasks').useTaskStore
   const useTemplateRef: typeof import('vue').useTemplateRef
   const watch: typeof import('vue').watch
   const watchEffect: typeof import('vue').watchEffect

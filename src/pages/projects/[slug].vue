@@ -1,42 +1,42 @@
 <script setup lang="ts">
-import { projectService } from '@/modules'
-import type { TProjectEntity } from '@/modules/project/types/project-entity.type'
-
 const route = useRoute()
 
-const project = ref<TProjectEntity | null>(null)
-
+const projectLoader = useProjectStore()
+const { project } = storeToRefs(projectLoader)
+const { getProject, updateProject } = projectLoader
 watch(
   () => project.value?.name,
   (newName) => (usePageStore().pageData.title = `Project: ${newName || ''}`),
 )
-const getProject = async () => {
-  const slug = route.params.slug as string // ← важно!
+const slug = route.params.slug as string
 
-  const data = await projectService.getById(slug)
+await getProject(slug)
 
-  project.value = data
-}
-
-await getProject()
-
+const { getProfilesByIds } = useCollabs()
+const collabs = project.value?.collaborators
+  ? await getProfilesByIds(project.value?.collaborators)
+  : []
 </script>
 
 <template>
   <Table v-if="project">
     <TableRow>
       <TableHead class="w-[100px]"> Name </TableHead>
-      <TableCell> {{ project.name }} </TableCell>
+      <TableCell><AppInPlaceEditText v-model="project.name" @commit="updateProject" /> </TableCell>
     </TableRow>
 
     <TableRow>
       <TableHead class="w-[100px]"> Description </TableHead>
-      <TableCell> {{ project.description }} </TableCell>
+      <TableCell>
+        <AppInPlaceEditTextarea v-model="project.description" @commit="updateProject" />
+      </TableCell>
     </TableRow>
 
     <TableRow>
       <TableHead class="w-[100px]"> Status </TableHead>
-      <TableCell>{{ project.status }}</TableCell>
+      <TableCell
+        ><AppInPlaceEditStatus v-model="project.status" @commit="updateProject"
+      /></TableCell>
     </TableRow>
 
     <TableRow>
@@ -45,11 +45,14 @@ await getProject()
         <div class="flex">
           <Avatar
             class="-mr-4 border border-primary hover:scale-110 transition-transform"
-            v-for="collab in project.collaborators"
-            :key="collab"
+            v-for="collab in collabs"
+            :key="collab.id"
           >
-            <RouterLink class="w-full h-full flex items-center justify-center" to="">
-              <AvatarImage src="" alt="" />
+            <RouterLink
+              class="w-full h-full flex items-center justify-center"
+              :to="{ name: '/users/[username]', params: { username: collab.username } }"
+            >
+              <AvatarImage :src="collab.avatarUrl || ''" alt="" />
               <AvatarFallback> </AvatarFallback>
             </RouterLink>
           </Avatar>
@@ -73,9 +76,16 @@ await getProject()
           </TableHeader>
           <TableBody>
             <TableRow v-for="task in project.tasks" :key="task.id">
-              <TableCell> Lorem ipsum dolor sit amet. </TableCell>
-              <TableCell> In progress </TableCell>
-              <TableCell> 22/08/2024 </TableCell>
+              <TableCell class="p-0">
+                <RouterLink
+                  class="text-left block hover:bg-muted p-4"
+                  :to="{ name: '/tasks/[id]', params: { id: task.id } }"
+                >
+                  {{ task.name }}
+                </RouterLink>
+              </TableCell>
+              <TableCell> <AppInPlaceEditStatus readonly :modelValue="task.status" /> </TableCell>
+              <TableCell> {{ task.dueDate }} </TableCell>
             </TableRow>
           </TableBody>
         </Table>

@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { projectService } from '@/modules'
-import type { TProjectEntity } from '@/modules/project/types/project-entity.type'
-import { columns } from '@/utilis/tableColumns/projectsColumns'
+import { columns } from '@/utils/tableColumns/projectsColumns'
 usePageStore().pageData.title = 'Projects'
 // const projects = ref<TProjectEntity[]>([])
 // const loading = ref(true) //ref create reactive variable in vue, it keep track with vue, when changed, it causes the component to be re-rendered
@@ -17,16 +15,15 @@ usePageStore().pageData.title = 'Projects'
 //   }
 // })
 
-const projects = ref<TProjectEntity[] | null>(null)
-const getProjects = async () => {
-  const data = await projectService.getAll()
-  projects.value = data
-  console.log('projects :', projects)
-}
+const projectsLoader = useProjectStore()
+const { projects } = storeToRefs(projectsLoader)
+const { getProjects } = projectsLoader
 await getProjects()
-
+const { getGroupedCollabs, groupedCollabs } = useCollabs()
+await getGroupedCollabs(projects.value ?? [])
+const columnsWithCollabs = columns(groupedCollabs)
 </script>
 
 <template>
-  <DataTable v-if="projects" :columns="columns" :data="projects" />
+  <DataTable v-if="projects" :columns="columnsWithCollabs" :data="projects" />
 </template>

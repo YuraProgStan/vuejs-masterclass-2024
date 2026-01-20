@@ -10,7 +10,8 @@ const ApiAuthRoutePath = {
 
 enum EApiMainRoutePath {
  PROJECTS = 'projects',
- TASKS = 'tasks'
+ TASKS = 'tasks',
+ USERS='users'
 }
 
 

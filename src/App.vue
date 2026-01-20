@@ -1,9 +1,13 @@
 <script setup lang="ts">
+
 const { activeError } = storeToRefs(useErrorStore())
+const { user } = storeToRefs(useAuthStore())
+const AuthLayout = defineAsyncComponent(() => import('./components/Layout/main/AuthLayout.vue'))
+const GuestLayout = defineAsyncComponent(() => import('./components/Layout/main/GuestLayout.vue'))
 </script>
 
 <template>
-  <AuthLayout>
+  <Component :is="user ? AuthLayout : GuestLayout">
     <AppErrorPage v-if="activeError" />
 
     <RouterView v-else v-slot="{ Component, route }">
@@ -14,5 +18,5 @@ const { activeError } = storeToRefs(useErrorStore())
         </template>
       </Suspense>
     </RouterView>
-  </AuthLayout>
+  </Component>
 </template>

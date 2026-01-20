@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { user } = storeToRefs(useAuthStore())
 </script>
 <template>
   <nav class="h-16 border-b bg-muted/40 flex gap-2 justify-between px-6 items-center">
@@ -9,20 +10,27 @@
       ></iconify-icon>
       <Input class="w-full pl-8 bg-background" type="text" placeholder="Search ..." />
     </form>
-    <DropdownMenu>
+    <DropdownMenu v-if="user">
       <DropdownMenuTrigger>
         <Avatar>
-          <AvatarImage src="https://github.com/shadcn.png" alt="@radix-vue" />
+          <AvatarImage :src="user.avatarUrl || ''" :alt="`${user.fullname} profile picture`" />
           <AvatarFallback>CN</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel>My Account</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>Profile</DropdownMenuItem>
-        <DropdownMenuItem>Billing</DropdownMenuItem>
-        <DropdownMenuItem>Team</DropdownMenuItem>
-        <DropdownMenuItem>Subscription</DropdownMenuItem>
+        <DropdownMenuItem>
+          <RouterLink
+            :to="{
+              name: '/users/[username]',
+              params: { username: user.username },
+            }"
+            class="w-full h-full"
+          >
+            Profile
+          </RouterLink>
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   </nav>
