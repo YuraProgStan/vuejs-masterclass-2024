@@ -71,6 +71,7 @@ declare global {
   const useLink: typeof import('vue-router').useLink
   const useMe: typeof import('./src/composables/menu').useMe
   const useMenu: typeof import('./src/composables/menu').useMenu
+  const useMeta: typeof import('vue-meta').useMeta
   const useModel: typeof import('vue').useModel
   const usePageStore: typeof import('./src/stores/page').usePageStore
   const useProjectStore: typeof import('./src/stores/loaders/projects').useProjectStore

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { menuKey, type TMenuInjectionOptions } from '@/utils/injectionKeys'
 import { useWindowSize } from '@vueuse/core'
 const authStore = useAuthStore()
 const { user } = storeToRefs(authStore)
@@ -44,7 +45,7 @@ const executeAction = async (linkTitle: string) => {
   }
 }
 
-const { menuOpen, toggleMenu } = useMenu()
+const { menuOpen, toggleMenu } = inject(menuKey) as TMenuInjectionOptions
 
 const windowWith = useWindowSize().width
 

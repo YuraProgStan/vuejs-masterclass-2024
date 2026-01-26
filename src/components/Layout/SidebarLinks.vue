@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { menuKey, type TMenuInjectionOptions } from '@/utils/injectionKeys'
+
 interface LinkProp {
   title: string
   to?: string
@@ -14,7 +16,7 @@ const emitActionClicked = (linkTitle: string) => {
   emits('actionClicked', linkTitle)
 }
 
-const { menuOpen } = useMenu()
+const { menuOpen } = inject(menuKey) as TMenuInjectionOptions
 </script>
 <template>
   <template v-for="link in links" :key="link.title">

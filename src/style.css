@@ -129,3 +129,13 @@
   transform: scale(0.3);
 }
 
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+.fade-enter-form,
+.fade-leave-to {
+  opacity:0
+}

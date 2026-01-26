@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import { plugin } from '@formkit/vue'
 import { createPinia } from 'pinia'
+import { createMetaManager } from 'vue-meta'
 import config from '../formkit.config.ts'
 
 import App from './App.vue'
@@ -13,6 +14,7 @@ const app = createApp(App)
 
 app.use(createPinia())
 app.use(router)
+app.use(createMetaManager())
 
 const authStore = useAuthStore()
 
